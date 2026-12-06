@@ -16,20 +16,16 @@ Send testers to **https://lilyaddy15.github.io/whole-app/?test**. On a phone the
 
 ### Collecting feedback
 
-The feedback form at the bottom of the test guide works without any server. When a tester presses **Send feedback**, their answers are turned into a note and they get three ways to send it:
+The feedback form at the bottom of the test guide posts to a Formspree form named **WHOLE tester feedback** (project `whole-app`). Read responses, export CSV and set who gets the notification emails in the Formspree dashboard: https://formspree.io/forms. The free plan allows 50 submissions a month.
 
-- **Post it on GitHub**: opens a pre-filled new issue in this repo titled `[Tester feedback] …` (they need a free GitHub account). Read them at https://github.com/Lilyaddy15/whole-app/issues.
-- **Copy the text**: for people without GitHub; they paste it into a message to you.
-- **Email it**: appears only once you set an address (below).
+If that post fails (offline, over the limit), the tester gets three fallbacks: **Post it on GitHub** (a pre-filled issue in this repo titled `[Tester feedback] …`, needs a GitHub account), **Copy the text**, and **Email it** (only once an address is set). Every submission is also kept in the tester's own browser (`localStorage` key `whole-feedback`).
 
-Every submission is also kept in the tester's own browser (`localStorage` key `whole-feedback`), so nothing is lost if a send fails.
-
-To collect everything in one place automatically, set the `FEEDBACK` constant near the top of the script in `index.html`:
+The destinations are the `FEEDBACK` constant near the top of the script in `index.html`:
 
 ```js
 const FEEDBACK = {
-  endpoint: '',   // any URL that accepts a JSON POST: a Formspree or Getform form, a Google Apps Script, a Supabase REST insert…
-  email: '',      // an address for the "Email it" button
+  endpoint: 'https://formspree.io/f/xzegbozk',   // any URL that accepts a JSON POST works
+  email: '',      // an address for the "Email it" fallback
   github: 'https://github.com/Lilyaddy15/whole-app/issues/new'
 };
 ```
