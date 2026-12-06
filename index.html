@@ -131,6 +131,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px so
 
 /* feedback form */
 .fb{display:flex;flex-direction:column;gap:14px}
+.fb h4{margin:10px 0 -4px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;border-top:1px solid var(--line);padding-top:14px}
+.fb h4 .opt{font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--muted)}
 .fb label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
 .fb label span.opt{font-weight:400;color:var(--muted)}
 .fb input,.fb textarea,.fb select{font:inherit;font-size:14.5px;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
@@ -1032,29 +1034,62 @@ details.hx > *:not(summary){margin-top:12px}
     <section>
       <h3>What we want to know</h3>
       <ul class="ask">
-        <li>Would you read this every week? What would make you open it?</li>
+        <li>Would you actually use this? How often, and what would make you open it?</li>
+        <li>Would you pay for it, and what would it need to be worth it?</li>
         <li>Which page did you enjoy most, and which would you cut?</li>
-        <li>Did anything feel wrong, oversold or not true to your experience?</li>
         <li>Did you trust the Real or hype? verdicts? Did you look at a study?</li>
+        <li>Did anything feel wrong, oversold or not true to your experience?</li>
+        <li>Do the groups in “Who’s talking” sound like real women you know?</li>
+        <li>Next to TikTok, Reddit or a dermatologist, is this better, the same or worse? What would it replace?</li>
         <li>Was anything confusing: a word, a chart, a button, a gesture?</li>
-        <li>Would you pay for this, and what would it be worth?</li>
+        <li>Which topics would you want next?</li>
       </ul>
     </section>
 
     <section id="feedback">
       <h3>Tell us what you think</h3>
-      <p class="muted">Fill in what you can. Your feedback goes to the WHOLE team as a note on the project; it is not shared anywhere else. Leave your name blank if you’d rather not.</p>
+      <p class="muted">Fill in what you can; skip anything you like. Most answers are a tap. It takes about five minutes. Your feedback goes to the WHOLE team as a note on the project and is not shared anywhere else.</p>
       <form class="fb" id="fbForm" novalidate>
-        <label>Your name <span class="opt">(optional)</span><input name="name" autocomplete="name" maxlength="80"></label>
-        <label>Would you read this every week?
-          <div class="chips" data-chips="weekly"><button type="button" class="chip" data-v="Yes">Yes</button><button type="button" class="chip" data-v="Maybe">Maybe</button><button type="button" class="chip" data-v="No">No</button></div></label>
+        <h4>About you <span class="opt">(all optional)</span></h4>
+        <label>Your name<input name="name" autocomplete="name" maxlength="80"></label>
+        <label>Your age<div class="chips" data-chips="age"><button type="button" class="chip" data-v="18–24">18–24</button><button type="button" class="chip" data-v="25–34">25–34</button><button type="button" class="chip" data-v="35–44">35–44</button><button type="button" class="chip" data-v="45+">45+</button></div></label>
+        <label>How often do you look at skincare or beauty content?<div class="chips" data-chips="habit"><button type="button" class="chip" data-v="Every day">Every day</button><button type="button" class="chip" data-v="A few times a week">A few times a week</button><button type="button" class="chip" data-v="Now and then">Now and then</button><button type="button" class="chip" data-v="Rarely">Rarely</button></div></label>
+        <label>Where do you usually get it? <span class="opt">(pick any)</span><div class="chips" data-chips="sources" data-multi="1"><button type="button" class="chip" data-v="TikTok">TikTok</button><button type="button" class="chip" data-v="Instagram">Instagram</button><button type="button" class="chip" data-v="Reddit">Reddit</button><button type="button" class="chip" data-v="YouTube">YouTube</button><button type="button" class="chip" data-v="Google">Google</button><button type="button" class="chip" data-v="Friends">Friends</button><button type="button" class="chip" data-v="A dermatologist">A dermatologist</button><button type="button" class="chip" data-v="Newsletters or magazines">Newsletters or magazines</button></div></label>
+
+        <h4>First impression</h4>
+        <label>In one sentence, what is WHOLE? <span class="opt">(your words, no need to be right)</span><input name="whatis" maxlength="200" placeholder="It’s a…"></label>
+        <label>How did the issue feel?  <span class="opt">(pick any)</span><div class="chips" data-chips="feel" data-multi="1"><button type="button" class="chip" data-v="Useful">Useful</button><button type="button" class="chip" data-v="Interesting">Interesting</button><button type="button" class="chip" data-v="Trustworthy">Trustworthy</button><button type="button" class="chip" data-v="Beautiful">Beautiful</button><button type="button" class="chip" data-v="Fun">Fun</button><button type="button" class="chip" data-v="Too long">Too long</button><button type="button" class="chip" data-v="Confusing">Confusing</button><button type="button" class="chip" data-v="Preachy">Preachy</button><button type="button" class="chip" data-v="Salesy">Salesy</button><button type="button" class="chip" data-v="Boring">Boring</button></div></label>
+        <label>Did you read to the end?<div class="chips" data-chips="finished"><button type="button" class="chip" data-v="Yes, all nine pages">Yes, all nine pages</button><button type="button" class="chip" data-v="Most of it">Most of it</button><button type="button" class="chip" data-v="I stopped early">I stopped early</button></div></label>
+        <label>Did you learn anything new?<textarea name="learned" placeholder="Something you didn’t know, or a question it answered for you"></textarea></label>
+
+        <h4>Would you use it?</h4>
+        <label>Would you use WHOLE if it existed?<div class="chips" data-chips="use"><button type="button" class="chip" data-v="Yes, definitely">Yes, definitely</button><button type="button" class="chip" data-v="Probably">Probably</button><button type="button" class="chip" data-v="Maybe">Maybe</button><button type="button" class="chip" data-v="Probably not">Probably not</button><button type="button" class="chip" data-v="No">No</button></div></label>
+        <label>How often would you open it?<div class="chips" data-chips="often"><button type="button" class="chip" data-v="Every day">Every day</button><button type="button" class="chip" data-v="Every week">Every week</button><button type="button" class="chip" data-v="Now and then">Now and then</button><button type="button" class="chip" data-v="Never">Never</button></div></label>
+        <label>What would make you open it each week?<textarea name="hook" placeholder="A topic, a feature, a reason…"></textarea></label>
+        <label>Would you pay for it?<div class="chips" data-chips="pay"><button type="button" class="chip" data-v="No">No</button><button type="button" class="chip" data-v="Up to $3 a month">Up to $3 a month</button><button type="button" class="chip" data-v="$4–6 a month">$4–6 a month</button><button type="button" class="chip" data-v="$7 or more a month">$7 or more a month</button><button type="button" class="chip" data-v="Only in a bundle">Only in a bundle</button></div></label>
+        <label>What would it need to be worth paying for?<input name="payneeds" maxlength="200"></label>
+        <label>How would you describe it to a friend, and would you recommend it?<div class="chips" data-chips="recommend"><button type="button" class="chip" data-v="Would recommend">Would recommend</button><button type="button" class="chip" data-v="Might mention it">Might mention it</button><button type="button" class="chip" data-v="Wouldn’t">Wouldn’t</button></div></label>
+
+        <h4>The issue itself</h4>
         <label>Which page did you like most?
           <select name="best"><option value="">Pick one</option><option>Cover</option><option>The conversation</option><option>Asking, not posting</option><option>Real or hype?</option><option>Who’s talking</option><option>Shop the issue</option><option>Where are they now?</option><option>What’s next</option><option>Ask</option><option>None of them</option></select></label>
-        <label>What worked for you?<textarea name="worked" placeholder="What did you enjoy, or find useful?"></textarea></label>
-        <label>What was confusing or felt off?<textarea name="confusing" placeholder="A word, a chart, a button, a page…"></textarea></label>
+        <label>Which page would you cut?
+          <select name="cut"><option value="">Pick one</option><option>Cover</option><option>The conversation</option><option>Asking, not posting</option><option>Real or hype?</option><option>Who’s talking</option><option>Shop the issue</option><option>Where are they now?</option><option>What’s next</option><option>Ask</option><option>Keep them all</option></select></label>
+        <label>Did you trust the Real or hype? verdicts?<div class="chips" data-chips="trust"><button type="button" class="chip" data-v="Trusted them">Trusted them</button><button type="button" class="chip" data-v="Mostly">Mostly</button><button type="button" class="chip" data-v="Not sure">Not sure</button><button type="button" class="chip" data-v="Didn’t">Didn’t</button></div></label>
+        <label>Did you open a study behind a verdict?<div class="chips" data-chips="study"><button type="button" class="chip" data-v="Yes">Yes</button><button type="button" class="chip" data-v="No">No</button><button type="button" class="chip" data-v="Didn’t notice I could">Didn’t notice I could</button></div></label>
+        <label>Did the “Who’s talking” groups sound like real women you know?<div class="chips" data-chips="segments"><button type="button" class="chip" data-v="Yes">Yes</button><button type="button" class="chip" data-v="Some of them">Some of them</button><button type="button" class="chip" data-v="No">No</button><button type="button" class="chip" data-v="Skipped it">Skipped it</button></div></label>
+        <label>Would the Shop page change what you buy?<div class="chips" data-chips="shop"><button type="button" class="chip" data-v="Yes">Yes</button><button type="button" class="chip" data-v="Maybe">Maybe</button><button type="button" class="chip" data-v="No">No</button><button type="button" class="chip" data-v="I don’t want shopping in it">I don’t want shopping in it</button></div></label>
         <label>Anything that felt wrong, oversold or untrue?<textarea name="wrong" placeholder="Numbers, claims, verdicts, products, the way women are described…"></textarea></label>
+        <label>What was confusing or hard to use?<textarea name="confusing" placeholder="A word, a chart, a button, a gesture, a page…"></textarea></label>
+
+        <h4>Compared with what you do now</h4>
+        <label>Next to how you find this out today, WHOLE is…<div class="chips" data-chips="compare"><button type="button" class="chip" data-v="Better">Better</button><button type="button" class="chip" data-v="About the same">About the same</button><button type="button" class="chip" data-v="Worse">Worse</button><button type="button" class="chip" data-v="Different, hard to compare">Different, hard to compare</button></div></label>
+        <label>What would it replace, if anything?<input name="replaces" maxlength="200" placeholder="e.g. scrolling TikTok, asking Reddit, nothing"></label>
+
+        <h4>What next</h4>
+        <label>Which topics would you want as issues? <span class="opt">(pick any)</span><div class="chips" data-chips="topics" data-multi="1"><button type="button" class="chip" data-v="Nutrition">Nutrition</button><button type="button" class="chip" data-v="Exercise">Exercise</button><button type="button" class="chip" data-v="Sleep">Sleep</button><button type="button" class="chip" data-v="Hormones">Hormones</button><button type="button" class="chip" data-v="Hair">Hair</button><button type="button" class="chip" data-v="Gut health">Gut health</button><button type="button" class="chip" data-v="Supplements">Supplements</button><button type="button" class="chip" data-v="Mental wellness">Mental wellness</button><button type="button" class="chip" data-v="Skin, again">Skin, again</button><button type="button" class="chip" data-v="Ageing">Ageing</button><button type="button" class="chip" data-v="GLP-1s">GLP-1s</button></div></label>
         <label>What would you add, change or cut?<textarea name="change"></textarea></label>
-        <label>Would you pay for this? <span class="opt">(optional)</span><input name="pay" placeholder="e.g. No · $3 a month · only with more topics" maxlength="120"></label>
+        <label>Anything else?<textarea name="else"></textarea></label>
         <button type="submit" class="primary" id="fbSend">Send feedback</button>
         <div id="fbOut" hidden></div>
       </form>
@@ -2493,12 +2528,26 @@ function wireGuide(){
   $('#closeGuide').onclick = hideGuide;
   const form = $('#fbForm'), out = $('#fbOut');
   const picks = {};
-  form.querySelectorAll('[data-chips]').forEach(g=>g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{ picks[g.dataset.chips] = b.dataset.v; g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x===b)) }));
+  form.querySelectorAll('[data-chips]').forEach(g=>{
+    const key = g.dataset.chips, multi = g.dataset.multi==='1';
+    g.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+      if(multi){ const set = new Set(picks[key]||[]); set.has(b.dataset.v) ? set.delete(b.dataset.v) : set.add(b.dataset.v); picks[key] = [...set]; b.classList.toggle('on') }
+      else { picks[key] = picks[key]===b.dataset.v ? '' : b.dataset.v; g.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x!==b ? false : !!picks[key])) }
+    });
+  });
   const c = TOPICS[TEST_TOPIC];
-  const fields = [['name','Name'],['weekly','Would read weekly'],['best','Favourite page'],['worked','What worked'],['confusing','Confusing or off'],['wrong','Wrong, oversold or untrue'],['change','Add, change or cut'],['pay','Would pay']];
+  const fields = [
+    ['name','Name'],['age','Age'],['habit','Looks at beauty content'],['sources','Gets it from'],
+    ['whatis','WHOLE is…'],['feel','The issue felt'],['finished','Read to the end'],['learned','Learned'],
+    ['use','Would use it'],['often','Would open it'],['hook','What would make them open it'],['pay','Would pay'],['payneeds','Worth paying for if'],['recommend','Recommend'],
+    ['best','Favourite page'],['cut','Would cut'],['trust','Trusted verdicts'],['study','Opened a study'],['segments','Segments felt real'],['shop','Shop would change buying'],['wrong','Wrong, oversold or untrue'],['confusing','Confusing or hard to use'],
+    ['compare','Compared with today'],['replaces','Would replace'],
+    ['topics','Wants topics'],['change','Add, change or cut'],['else','Anything else']
+  ];
+  const CHIP_KEYS = ['age','habit','sources','feel','finished','use','often','pay','recommend','trust','study','segments','shop','compare','topics'];
   const collect = ()=>{
     const d = Object.fromEntries(new FormData(form).entries());
-    d.weekly = picks.weekly||'';
+    CHIP_KEYS.forEach(k=>{ const v = picks[k]; d[k] = Array.isArray(v) ? v.join(', ') : (v||'') });
     Object.keys(d).forEach(k=>d[k]=String(d[k]).trim());
     d.issue = `${c.issueNo||''} ${c.issueTitle||c.name}`.trim();
     d.build = 'test'; d.when = new Date().toISOString();
@@ -2516,7 +2565,7 @@ function wireGuide(){
     if(FEEDBACK.endpoint){
       try{
         const r = await fetch(FEEDBACK.endpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({...d, text})});
-        if(r.ok){ out.hidden=false; out.innerHTML = `<div class="ok"><span>✓</span><span>Sent. Thank you for testing WHOLE.</span></div>`; form.reset(); btn.textContent='Sent'; return }
+        if(r.ok){ out.hidden=false; out.innerHTML = `<div class="ok"><span>✓</span><span>Sent. Thank you for testing WHOLE.</span></div>`; form.reset(); form.querySelectorAll('.chip.on').forEach(x=>x.classList.remove('on')); Object.keys(picks).forEach(k=>delete picks[k]); btn.textContent='Sent'; return }
       }catch(err){}
     }
     btn.disabled = false; btn.textContent = 'Send feedback';

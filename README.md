@@ -34,7 +34,7 @@ const FEEDBACK = {
 };
 ```
 
-With `endpoint` set, the form posts the answers there (fields: `name, weekly, best, worked, confusing, wrong, change, pay, issue, build, when, device, text`) and only falls back to the GitHub / copy / email options if the request fails.
+With `endpoint` set, the form posts the answers there as JSON and only falls back to the GitHub / copy / email options if the request fails. Fields: `name, age, habit, sources, whatis, feel, finished, learned, use, often, hook, pay, payneeds, recommend, best, cut, trust, study, segments, shop, wrong, confusing, compare, replaces, topics, change, else`, plus `issue, build, when, device` and `text` (the whole note as plain text). Multi-choice answers are comma-separated.
 
 > **Prototype with sample data.** Issue numbers, quotes, products and prices are invented to look like pipeline output, and brand names appear only to make the mockup realistic. The **Real or hype? verdicts are real**: each one links to published studies that were checked against PubMed or Crossref. WHOLE gives general information, not medical advice.
 
