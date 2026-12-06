@@ -2,7 +2,39 @@
 
 A clickable prototype of a phone app: a weekly health and beauty magazine for women 25–40, built on the [Anthropologic](https://anthropologic.quilt.ai) research pipelines.
 
-**Live prototype:** https://lilyaddy15.github.io/whole-app/
+**Live site:** https://lilyaddy15.github.io/whole-app/
+
+The site has three views, picked by the URL:
+
+| URL | What it shows |
+|---|---|
+| `/` | A landing page that explains WHOLE, with one button to the test build |
+| `/?test` | **The test build**: no intro, one card (Issue No. 01, The Skin Issue, built from real Anthropologic runs), a guide beside the phone that explains what testers are looking at and how to test it, and a feedback form |
+| `/?app` | The full prototype: intro, Today, Issues, Search, with sample data |
+
+Send testers to **https://lilyaddy15.github.io/whole-app/?test**. On a phone the guide opens first; a "Guide & feedback" button at the top brings it back.
+
+### Collecting feedback
+
+The feedback form at the bottom of the test guide works without any server. When a tester presses **Send feedback**, their answers are turned into a note and they get three ways to send it:
+
+- **Post it on GitHub**: opens a pre-filled new issue in this repo titled `[Tester feedback] …` (they need a free GitHub account). Read them at https://github.com/Lilyaddy15/whole-app/issues.
+- **Copy the text**: for people without GitHub; they paste it into a message to you.
+- **Email it**: appears only once you set an address (below).
+
+Every submission is also kept in the tester's own browser (`localStorage` key `whole-feedback`), so nothing is lost if a send fails.
+
+To collect everything in one place automatically, set the `FEEDBACK` constant near the top of the script in `index.html`:
+
+```js
+const FEEDBACK = {
+  endpoint: '',   // any URL that accepts a JSON POST: a Formspree or Getform form, a Google Apps Script, a Supabase REST insert…
+  email: '',      // an address for the "Email it" button
+  github: 'https://github.com/Lilyaddy15/whole-app/issues/new'
+};
+```
+
+With `endpoint` set, the form posts the answers there (fields: `name, weekly, best, worked, confusing, wrong, change, pay, issue, build, when, device, text`) and only falls back to the GitHub / copy / email options if the request fails.
 
 > **Prototype with sample data.** Issue numbers, quotes, products and prices are invented to look like pipeline output, and brand names appear only to make the mockup realistic. The **Real or hype? verdicts are real**: each one links to published studies that were checked against PubMed or Crossref. WHOLE gives general information, not medical advice.
 
@@ -125,7 +157,7 @@ scripts/export_claims.mjs       exports claims for the Evidence Agent
 scripts/apply_drafts.mjs        publishes Editor Agent drafts into the app
 ```
 
-Run locally: `python3 -m http.server` in this folder, then open http://localhost:8000.
+Run locally: `python3 -m http.server` in this folder, then open http://localhost:8000 (landing), http://localhost:8000/?test (test build) or http://localhost:8000/?app (full prototype).
 
 ## Not built yet
 
