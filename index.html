@@ -2564,7 +2564,7 @@ function wireGuide(){
     const btn = $('#fbSend'); btn.disabled = true; btn.textContent = 'Sending…';
     if(FEEDBACK.endpoint){
       try{
-        const r = await fetch(FEEDBACK.endpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({...d, text})});
+        const r = await fetch(FEEDBACK.endpoint, {method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({...d, text, _subject:`WHOLE tester feedback · ${d.issue}${d.name?' · '+d.name:''}`})});
         if(r.ok){ out.hidden=false; out.innerHTML = `<div class="ok"><span>✓</span><span>Sent. Thank you for testing WHOLE.</span></div>`; form.reset(); form.querySelectorAll('.chip.on').forEach(x=>x.classList.remove('on')); Object.keys(picks).forEach(k=>delete picks[k]); btn.textContent='Sent'; return }
       }catch(err){}
     }
