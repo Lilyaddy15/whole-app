@@ -139,6 +139,40 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px so
 .gap-more{margin-top:4px}
 .gap-more summary{margin-bottom:6px}
 
+/* routine check, segment pick, short screens */
+.routine{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--ink);border-radius:18px;padding:16px;background:var(--paper)}
+.routine .mono{color:var(--muted)}
+.routine h3{margin:0;font-family:var(--display);font-weight:800;font-size:28px;line-height:1}
+.rc{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:start;padding-top:10px;border-top:1px solid var(--line)}
+.rc .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border-radius:99px;padding:4px 0;text-align:center;margin-top:2px}
+.rc-stop .k{background:color-mix(in srgb,var(--down) 16%,transparent);color:var(--down)}
+.rc-keep .k{background:color-mix(in srgb,var(--up) 16%,transparent);color:var(--up)}
+.rc-try .k{background:color-mix(in srgb,var(--early) 16%,transparent);color:var(--early)}
+.rc b{display:block;font-size:15px;line-height:1.25}
+.rc small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.sc{text-align:left;font:inherit;color:inherit;cursor:pointer;border:3px solid transparent;transition:transform .15s}
+.sc.on{border-color:var(--ink);transform:translateY(-3px)}
+.sc .me{display:inline-block;align-self:flex-start;font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:99px;padding:5px 10px;opacity:.9}
+.sc.on .me{background:var(--ink);color:var(--paper);border-color:var(--ink);opacity:1}
+.segpick{display:flex;flex-direction:column;gap:8px;background:var(--paper-2);border-radius:16px;padding:14px 16px;border-left:5px solid var(--beauty)}
+.segpick .mono{color:var(--muted)}
+.segpick b{font-family:var(--display);font-weight:800;font-size:24px;line-height:1}
+.segpick dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.segpick dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.segpick dd{margin:0}
+.disclose.top{border-style:solid;border-color:var(--ink);background:var(--paper)}
+@media (max-height:660px){
+  .pg.cover{padding-top:104px;gap:12px}
+  .cover .masthead{font-size:66px!important}
+  .cover .masthead small{margin-top:14px}
+  .sticker{top:104px;width:64px;height:64px}
+  .cover-intro{font-size:14px;max-width:250px}
+  .cover .big .stat.collage{font-size:72px}
+  .cover.vz .sl{font-size:15px}
+  .waffle{max-width:220px;gap:4px}
+  .waffle-key{display:none}
+}
+
 /* feedback form */
 .fb{display:flex;flex-direction:column;gap:14px}
 .fb h4{margin:10px 0 -4px;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.1;border-top:1px solid var(--line);padding-top:14px}
@@ -937,7 +971,7 @@ details.hx > *:not(summary){margin-top:12px}
     <h3>Inside an issue</h3>
     <p class="muted">Nine pages. Each one comes from a specific pipeline.</p>
     <div class="pagelist">
-      <div><span>1</span><span><b>Cover</b><small>The biggest number in the topic right now</small><em>Trends</em></span></div>
+      <div><span>1</span><span><b>Cover</b><small>The biggest number in the topic right now</small><em>Discourse · Trends</em></span></div>
       <div><span>2</span><span><b>Real or hype?</b><small>What people say next to what the research says, with the studies</small><em>Discourse + Evidence Agent</em></span></div>
       <div><span>3</span><span><b>The conversation</b><small>The headline story, the main themes, and what’s posted vs searched</small><em>Discourse</em></span></div>
       <div><span>4</span><span><b>Asking, not posting</b><small>Questions women search far more than they share</small><em>Discourse · posted vs searched</em></span></div>
@@ -1018,7 +1052,7 @@ details.hx > *:not(summary){margin-top:12px}
       <h3>How to test it</h3>
       <ol class="steps-list">
         <li><span><b>Tap the pink card.</b> It opens the issue on its cover.</span></li>
-        <li><span><b>Swipe left, or use the Next button,</b> to move through the nine pages. The dots at the top show where you are. Arrow keys work on a computer.</span></li>
+        <li><span><b>Swipe left, or use the Next button,</b> to move through the nine pages. Real or hype? comes first, straight after the cover. The dots at the top show where you are. Arrow keys work on a computer.</span></li>
         <li><span><b>Read it like a magazine.</b> Don’t study it. Notice where you slow down, where you skim, and where you stop caring.</span></li>
         <li><span><b>Tap things.</b> “How we know” tags show the source. Verdicts open the studies. Products open details. Follow and Save buttons work. Ask lets you type a question.</span></li>
         <li><span><b>Come back here and fill in the form</b> at the bottom. Short answers are fine. Honest ones are better.</span></li>
@@ -1029,7 +1063,7 @@ details.hx > *:not(summary){margin-top:12px}
     <section>
       <h3>The issue, page by page</h3>
       <div class="pagelist">
-        <div><span>1</span><span><b>Cover</b><small>The big number: 1 in 2 skincare searches were about fixing a damaged skin barrier. Is it a reason to open the issue?</small><em>Trends</em></span></div>
+        <div><span>1</span><span><b>Cover</b><small>The big number: 1 in 2 skincare searches were about fixing a damaged skin barrier. Is it a reason to open the issue?</small><em>Discourse · Trends</em></span></div>
         <div><span>2</span><span><b>Real or hype?</b><small>Six skincare claims graded Real, Mixed, Too early or Hype, each with its studies. Do you trust the verdicts? Is the wording clear?</small><em>Evidence Agent</em></span></div>
         <div><span>3</span><span><b>The conversation</b><small>The headline answer, three themes with two more behind a tap, and a chart of what’s posted against what’s searched. Does the story land?</small><em>Discourse</em></span></div>
         <div><span>4</span><span><b>Asking, not posting</b><small>Questions women search far more than they share. Do these feel true to you?</small><em>Discourse</em></span></div>
@@ -1069,6 +1103,7 @@ details.hx > *:not(summary){margin-top:12px}
         <h4>First impression</h4>
         <label>In one sentence, what is WHOLE? <span class="opt">(your words, no need to be right)</span><input name="whatis" maxlength="200" placeholder="It’s a…"></label>
         <label>How did the issue feel?  <span class="opt">(pick any)</span><div class="chips" data-chips="feel" data-multi="1"><button type="button" class="chip" data-v="Useful">Useful</button><button type="button" class="chip" data-v="Interesting">Interesting</button><button type="button" class="chip" data-v="Trustworthy">Trustworthy</button><button type="button" class="chip" data-v="Beautiful">Beautiful</button><button type="button" class="chip" data-v="Fun">Fun</button><button type="button" class="chip" data-v="Too long">Too long</button><button type="button" class="chip" data-v="Confusing">Confusing</button><button type="button" class="chip" data-v="Preachy">Preachy</button><button type="button" class="chip" data-v="Salesy">Salesy</button><button type="button" class="chip" data-v="Boring">Boring</button></div></label>
+        <label>Who do you think WHOLE is for?<div class="chips" data-chips="whofor"><button type="button" class="chip" data-v="Women like me">Women like me</button><button type="button" class="chip" data-v="Younger women">Younger women</button><button type="button" class="chip" data-v="Older women">Older women</button><button type="button" class="chip" data-v="Beauty brands or marketers">Beauty brands or marketers</button><button type="button" class="chip" data-v="Experts">Experts</button><button type="button" class="chip" data-v="Not sure">Not sure</button></div></label>
         <label>Did you read to the end?<div class="chips" data-chips="finished"><button type="button" class="chip" data-v="Yes, all nine pages">Yes, all nine pages</button><button type="button" class="chip" data-v="Most of it">Most of it</button><button type="button" class="chip" data-v="I stopped early">I stopped early</button></div></label>
         <label>Did you learn anything new?<textarea name="learned" placeholder="Something you didn’t know, or a question it answered for you"></textarea></label>
 
@@ -1117,7 +1152,7 @@ details.hx > *:not(summary){margin-top:12px}
     <h1>WHOLE<em>Clickable prototype</em></h1>
     <p>A weekly magazine for your health and beauty. Every card is an issue, built from Anthropologic pipeline runs.</p>
     <dl>
-      <dt>Cover</dt><dd>Trends</dd>
+      <dt>Cover</dt><dd>Discourse · Trends</dd>
       <dt>Conversation</dt><dd>Discourse</dd>
       <dt>Asking</dt><dd>Discourse · posted vs searched</dd>
       <dt>Real or hype</dt><dd>Discourse + Evidence Agent</dd>
@@ -1542,7 +1577,7 @@ function visualPages(id, c, R){
     <div class="waffle-wrap"><div class="waffle" aria-hidden="true">${Array.from({length:50},(_,i)=>`<i class="${i<V.statFill/2?'on':''}" style="--d:${700+i*35}ms"></i>`).join('')}</div>
     <span class="waffle-key mono"><i></i> = 2% of searches</span></div>
     <div class="cover-tags">${c.cover.map((l,i)=>`<span class="tape" style="--r:${[-3,2,-1.5][i%3]}deg">${esc(l[0])}</span>`).join('')}</div>
-    <div class="foot mono"><span>${esc(cohort())}</span><span>Swipe →</span></div>
+    <div class="foot mono"><span>${esc(cohort())}</span><span>${esc(c.issueDate||'')}</span></div>
   </section>`;
   const sep = '<div class="gap-row">', parts = gapChart(c).split(sep), rows = parts.slice(1);
   const gMax = Math.max(1, ...c.themes.flatMap(t=>[t.posted,t.searched])), gT = V.gapNote && c.themes[V.gapNote.row];
@@ -1592,19 +1627,25 @@ function visualPages(id, c, R){
       ${vs.length?`<a class="study" href="${esc(vs[0].url)}" target="_blank" rel="noopener"><span class="mono">Read the study</span><b>${esc(vs[0].title)}</b><span>${esc(vs[0].publisher)} · ${esc(vs[0].year)} · ${esc(vs[0].type)}</span></a>`:''}
       <button class="agent" data-ev="${h.id}"><span class="who">Evidence Agent</span><span>${esc(cap(e.confidence))} confidence</span><span>${vs.length} verified studies</span><span class="more">All sources</span></button>
     </details>` }).join('')}
+    ${V.routine?`<div class="routine"><span class="mono">What to do with this</span><h3>Your routine check</h3>
+      ${V.routine.map(r=>`<div class="rc rc-${r.k.toLowerCase()}"><span class="k">${esc(r.k)}</span><span><b>${esc(r.t)}</b><small>${esc(r.why)}</small></span></div>`).join('')}
+      <button class="ghost" data-jumppage="shop" style="align-self:flex-start;padding:9px 14px;font-size:13px">See what’s worth buying →</button></div>`:''}
     <p class="hint">General information from published research. Not medical advice.</p>
   </section>`;
   const seg = ['bg','ink','hi'];
   const segStyle = i => { const k=seg[i%3]; return k==='bg'?`background:${c.bg};color:${c.ink}`:k==='ink'?'background:var(--ink);color:var(--paper)':`background:${c.hi};color:#1C1216` };
   const sorted = c.segments.map((x,i)=>({x,i})).sort((a,b)=>b.x.share-a.x.share);
+  const mine = S.myseg && S.myseg[id];
   P.who = `<section class="pg vz">
     ${ey()}
     ${shortLine(shortFor(c,'who'))}
-    <h2>${countWord(c.segments.length)} kinds of women in this conversation</h2>
+    <h2>Which one are you?</h2>
+    <p class="lede" style="margin-top:-6px">${countWord(c.segments.length)} kinds of women are in this conversation. Tap the one that sounds most like you.</p>
+    <div class="segpick" id="segPick" ${mine===undefined?'hidden':''}></div>
     <figure class="sharebar"><div class="sb">${sorted.map(({x,i},k)=>`<span style="${segStyle(i)};--g:${x.share};--d:${150+k*90}ms" title="${esc(x.n)} ${x.share}%"><b>${x.share}%</b></span>`).join('')}</div>
       <figcaption>Share of the conversation. Biggest first: ${sorted.slice(0,2).map(({x})=>esc(x.n)).join(' and ')}.</figcaption></figure>
     <details class="more"><summary>Map of the groups</summary>${segMap(c)}</details>
-    <div class="segcards">${c.segments.map((x,i)=>`<article class="sc" style="${segStyle(i)}"><span class="pct">${x.share}%</span><span class="name">${esc(x.n)}</span><q>${esc(x.q)}</q><span class="buys mono">Buys: ${esc(x.buys)}</span></article>`).join('')}</div>
+    <div class="segcards">${c.segments.map((x,i)=>`<button type="button" class="sc ${mine===i?'on':''}" data-seg="${i}" style="${segStyle(i)}" aria-pressed="${mine===i}"><span class="pct">${x.share}%</span><span class="name">${esc(x.n)}</span><q>${esc(x.q)}</q><span class="buys mono">Buys: ${esc(x.buys)}</span><span class="me">${mine===i?'✓ That’s me':'That’s me'}</span></button>`).join('')}</div>
     <span class="swipe-hint">swipe to meet them all →</span>
     ${how('How we know', {title:'Who’s talking', rows:[['Research','Digital Segmentation'],['Window',R.window]], note:'Groups are built from how people talk and what they buy online. Quotes are each group’s own summary line from the run.'})}
   </section>`;
@@ -1613,6 +1654,7 @@ function visualPages(id, c, R){
   P.shop = `<section class="pg vz">
     ${ey()}
     ${shortLine(shortFor(c,'shop'))}
+    <p class="disclose top"><b>Ranked by what women say, never by commission.</b> Verdicts come from what shoppers report; prices were checked by hand. We may earn a commission when you shop.</p>
     <h2>The $${D.lo.price} swap</h2>
     <div class="dupe-viz">
       <div class="bottle"><span class="price">$${D.hi.price}</span><span class="body" style="--h:170px;background:var(--ink)"><i>Vitamin C<br>serum</i></span><span class="nm">${esc(D.hi.name)}</span></div>
@@ -1622,7 +1664,6 @@ function visualPages(id, c, R){
     <details class="more"><summary>How far $10 goes</summary><figure class="far" style="margin-top:10px">
       ${c.products.map(p=>({p, n:Math.round(10/p.perUse)})).sort((a,b)=>b.n-a.n).map(({p,n},i,arr)=>`<div class="far-row"><span class="nm"><b>${esc(p.brand)}</b> ${esc(p.name)}</span><span class="bar"><i style="--w:${(n/arr[0].n*100).toFixed(1)}%;--d:${200+i*120}ms;background:${i?'var(--ink)':c.bg}"></i></span><span class="n"><b data-count="${n}">${n}</b> uses</span></div>`).join('')}
       <figcaption>Price divided by typical uses, then how many uses $10 buys.</figcaption></figure></details>
-    <p class="disclose"><b>Ranked by what people say, never by commission.</b> We may earn a commission when you shop.</p>
     ${c.products.map((x,i)=>productCard(id,x,i)).join('')}
     <h2 style="font-size:26px;margin-top:6px">Who’s up, who’s down</h2>
     <div class="brandtiles">${c.brands.map(b=>`<div class="bt ${b.t}"><b>${esc(b.b)}</b><span>${esc(b.tl)}</span></div>`).join('')}</div>
@@ -1767,6 +1808,14 @@ function openIssue(id, startKey){
   $('#issue').querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>openEvidence(id, b.dataset.ev));
   $('#issue').querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>runAgent(id));
   $('#issue').querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{ const t=document.getElementById(b.dataset.jump); if(!t) return; if(t.tagName==='DETAILS') t.open=true; t.scrollIntoView({behavior:'smooth', block:'start'}) });
+  $('#issue').querySelectorAll('[data-jumppage]').forEach(b=>b.onclick=()=>{ const i=ISSUE_PAGES.findIndex(([k])=>k===b.dataset.jumppage); if(i>=0) goPage(i) });
+  const drawPick = ()=>{ const box=$('#segPick'); if(!box) return; const i=S.myseg&&S.myseg[id]; if(i===undefined){ box.hidden=true; return } const x=c.segments[i];
+    box.hidden=false; box.innerHTML = `<span class="mono">You picked</span><b>${esc(x.n)}</b><dl><dt>What gets you in</dt><dd>${esc(x.trigger)}</dd><dt>What this group buys</dt><dd>${esc(x.buys)}</dd></dl><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" data-jumppage="shop" style="padding:9px 14px;font-size:13px">See what’s worth buying →</button><button class="ghost" data-unpick style="padding:9px 14px;font-size:13px;border-color:var(--line);color:var(--muted)">Not me</button></div>`;
+    box.querySelector('[data-jumppage]').onclick = ()=>goPage(ISSUE_PAGES.findIndex(([k])=>k==='shop'));
+    box.querySelector('[data-unpick]').onclick = ()=>{ delete S.myseg[id]; save(); $('#issue').querySelectorAll('[data-seg]').forEach(x=>{ x.classList.remove('on'); x.setAttribute('aria-pressed','false'); x.querySelector('.me').textContent='That’s me' }); drawPick() } };
+  $('#issue').querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.seg; S.myseg = S.myseg||{}; S.myseg[id]=i; save();
+    $('#issue').querySelectorAll('[data-seg]').forEach(x=>{ const on=+x.dataset.seg===i; x.classList.toggle('on',on); x.setAttribute('aria-pressed',on); x.querySelector('.me').textContent = on?'✓ That’s me':'That’s me' });
+    drawPick(); $('#segPick').scrollIntoView({behavior:'smooth', block:'nearest'}); toast(`Noted. ${c.segments[i].n}: ${c.segments[i].share}% of the conversation.`) });
   $('#issue').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{ b.classList.add('on'); ask(c.qa[+b.dataset.q].q, c.qa[+b.dataset.q].a) });
   $('#askForm').onsubmit = e=>{ e.preventDefault(); const v=$('#askInput').value.trim(); if(!v) return; $('#askInput').value='';
     ask(v, `In the live app this goes to Ask an Anthropologist, which reads your question against this issue’s ${c.themes.length} themes and ${c.segments.length} audience groups. The closest thread in this mockup: ${c.answer}`) };
@@ -2393,7 +2442,7 @@ function runAgent(topicId){
 
 /* ===================== ABOUT ===================== */
 function openAbout(){
-  const pages = [['Cover','Trends','The biggest number in the topic this week'],['Real or hype?','Discourse + Evidence Agent','What people say next to what the research says'],['The conversation','Discourse','The headline story, the main themes, and what’s posted vs searched'],['Asking, not posting','Discourse','Questions women search far more than they share'],['Who’s talking','Digital Segmentation','The kinds of women in the conversation, in their words'],['Shop the issue','Brand Performance','Products people back, with verdicts, dupes and cost per use'],['Where are they now?','Trends, re-run monthly','Whether past trends lasted'],['What’s next','Foresight Simulator','Where the topic is heading and two possible futures'],['Ask','Ask an Anthropologist','Ask your own question about the issue']];
+  const pages = [['Cover','Discourse · Trends','The biggest number in the topic this week'],['Real or hype?','Discourse + Evidence Agent','What people say next to what the research says'],['The conversation','Discourse','The headline story, the main themes, and what’s posted vs searched'],['Asking, not posting','Discourse','Questions women search far more than they share'],['Who’s talking','Digital Segmentation','The kinds of women in the conversation, in their words'],['Shop the issue','Brand Performance','Products people back, with verdicts, dupes and cost per use'],['Where are they now?','Trends, re-run monthly','Whether past trends lasted'],['What’s next','Foresight Simulator','Where the topic is heading and two possible futures'],['Ask','Ask an Anthropologist','Ask your own question about the issue']];
   $('#about').innerHTML = `
     <div class="about-top"><span class="mono" style="color:var(--muted)">About WHOLE</span><button class="closebtn" id="closeAbout" aria-label="Close" style="background:var(--paper-2)">${ICON.close}</button></div>
     <div class="about-body">
@@ -2577,13 +2626,13 @@ function wireGuide(){
   const c = TOPICS[TEST_TOPIC];
   const fields = [
     ['name','Name'],['age','Age'],['habit','Looks at beauty content'],['sources','Gets it from'],
-    ['whatis','WHOLE is…'],['feel','The issue felt'],['finished','Read to the end'],['learned','Learned'],
+    ['whatis','WHOLE is…'],['whofor','Thinks it is for'],['feel','The issue felt'],['finished','Read to the end'],['learned','Learned'],
     ['use','Would use it'],['often','Would open it'],['hook','What would make them open it'],['pay','Would pay'],['payneeds','Worth paying for if'],['recommend','Recommend'],
     ['best','Favourite page'],['cut','Would cut'],['trust','Trusted verdicts'],['study','Opened a study'],['segments','Segments felt real'],['shop','Shop would change buying'],['wrong','Wrong, oversold or untrue'],['confusing','Confusing or hard to use'],
     ['compare','Compared with today'],['replaces','Would replace'],
     ['topics','Wants topics'],['change','Add, change or cut'],['else','Anything else']
   ];
-  const CHIP_KEYS = ['age','habit','sources','feel','finished','use','often','pay','recommend','trust','study','segments','shop','compare','topics'];
+  const CHIP_KEYS = ['age','habit','sources','whofor','feel','finished','use','often','pay','recommend','trust','study','segments','shop','compare','topics'];
   const collect = ()=>{
     const d = Object.fromEntries(new FormData(form).entries());
     CHIP_KEYS.forEach(k=>{ const v = picks[k]; d[k] = Array.isArray(v) ? v.join(', ') : (v||'') });
