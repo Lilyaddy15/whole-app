@@ -429,6 +429,8 @@
   "issueTitle": "The Skin Issue",
   "issueDate": "Nov 2026",
   "visual": {
+    "intro": "Your ten-minute read on skin: what everyone’s doing, what the research backs, and what’s worth buying.",
+    "short": {"conversation": "Women are cutting back to three or four products and checking with strangers on Reddit before they buy.", "asking": "Half of all skincare searches are about repairing a damaged barrier. Almost nobody posts about it.", "shop": "Shoppers call e.l.f.’s $17 vitamin C serum almost identical to the $185 SkinCeuticals. CeraVe’s cream is the worth-it staple."},
     "statShort": "of skincare searches were about fixing a damaged barrier",
     "statFill": 50,
     "highlight": [

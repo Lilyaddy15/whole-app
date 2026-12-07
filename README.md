@@ -46,9 +46,9 @@ With `endpoint` set, the form posts the answers there as JSON and only falls bac
 | Page | Source |
 |---|---|
 | Cover | Trends |
+| Real or hype? | Discourse + WHOLE Evidence Agent |
 | The conversation | Discourse |
 | Asking, not posting | Discourse (posted vs searched) |
-| Real or hype? | Discourse + WHOLE Evidence Agent |
 | Who's talking | Digital Segmentation |
 | Shop the issue | Brand Performance (affiliate links, ranked by conversation, not commission) |
 | Where are they now? | Trends, re-run monthly |
